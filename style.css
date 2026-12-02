@@ -132,10 +132,31 @@ body { overflow-x: clip; }
   .hero .intro, .visual { animation: none; }
 }
 .opening { display:none }
-.js-opening .opening {position:fixed;inset:0;display:grid;place-items:center;background:#121013;z-index:20;pointer-events:none;animation:curtain 2.1s both}
-.opening b {position:absolute;top:6%;left:5%;font:900 clamp(4rem,9vw,9rem)/1 system-ui;letter-spacing:-.08em}
-.opening strong {letter-spacing:.16em}.opening em{color:#ff344c}
-@keyframes curtain {0%,77%{clip-path:inset(0)}100%{clip-path:inset(0 0 100%)}}
+.js-opening .opening {position:fixed;inset:0;z-index:20;display:block;overflow:hidden;pointer-events:none}
+.opening-shards {position:absolute;inset:0;z-index:0}
+.opening-shard {position:absolute;inset:0;background:linear-gradient(145deg,rgba(255,255,255,.1),rgba(20,14,18,.84) 42%,rgba(235,241,255,.08));filter:drop-shadow(0 0 1px rgba(255,255,255,.62)) drop-shadow(0 0 5px rgba(255,120,145,.14));transition:transform var(--fall-duration) cubic-bezier(.42,0,.82,.4) var(--fall-delay),opacity var(--fall-duration) ease-in var(--fall-delay)}
+.opening-shard:nth-child(1) {clip-path:polygon(50% 50%,0 0,30% 0);--fall-x:-10vw;--fall-y:145vh;--fall-rotation:-22deg;--fall-duration:.56s;--fall-delay:0s}
+.opening-shard:nth-child(2) {clip-path:polygon(50% 50%,30% 0,72% 0);--fall-x:5vw;--fall-y:155vh;--fall-rotation:17deg;--fall-duration:.72s;--fall-delay:.03s}
+.opening-shard:nth-child(3) {clip-path:polygon(50% 50%,72% 0,100% 0);--fall-x:16vw;--fall-y:150vh;--fall-rotation:25deg;--fall-duration:.64s;--fall-delay:.07s}
+.opening-shard:nth-child(4) {clip-path:polygon(50% 50%,100% 0,100% 32%);--fall-x:13vw;--fall-y:142vh;--fall-rotation:31deg;--fall-duration:.82s;--fall-delay:.02s}
+.opening-shard:nth-child(5) {clip-path:polygon(50% 50%,100% 32%,100% 70%);--fall-x:8vw;--fall-y:160vh;--fall-rotation:-19deg;--fall-duration:.59s;--fall-delay:.08s}
+.opening-shard:nth-child(6) {clip-path:polygon(50% 50%,100% 70%,100% 100%);--fall-x:18vw;--fall-y:148vh;--fall-rotation:23deg;--fall-duration:.76s;--fall-delay:.04s}
+.opening-shard:nth-child(7) {clip-path:polygon(50% 50%,100% 100%,67% 100%);--fall-x:7vw;--fall-y:155vh;--fall-rotation:-27deg;--fall-duration:.67s;--fall-delay:.1s}
+.opening-shard:nth-child(8) {clip-path:polygon(50% 50%,67% 100%,25% 100%);--fall-x:-8vw;--fall-y:162vh;--fall-rotation:16deg;--fall-duration:.86s;--fall-delay:.03s}
+.opening-shard:nth-child(9) {clip-path:polygon(50% 50%,25% 100%,0 100%);--fall-x:-14vw;--fall-y:150vh;--fall-rotation:-24deg;--fall-duration:.61s;--fall-delay:.06s}
+.opening-shard:nth-child(10) {clip-path:polygon(50% 50%,0 100%,0 65%);--fall-x:-18vw;--fall-y:158vh;--fall-rotation:21deg;--fall-duration:.79s;--fall-delay:.02s}
+.opening-shard:nth-child(11) {clip-path:polygon(50% 50%,0 65%,0 28%);--fall-x:-12vw;--fall-y:146vh;--fall-rotation:-18deg;--fall-duration:.7s;--fall-delay:.09s}
+.opening-shard:nth-child(12) {clip-path:polygon(50% 50%,0 28%,0 0);--fall-x:-6vw;--fall-y:153vh;--fall-rotation:29deg;--fall-duration:.9s;--fall-delay:.05s}
+.opening.is-cracking .opening-cracks {opacity:1}
+.opening-cracks {position:absolute;inset:0;z-index:1;width:100%;height:100%;overflow:visible;opacity:0;pointer-events:none;transition:opacity .18s ease}
+.opening-crack {fill:none;stroke:rgba(255,255,255,.74);stroke-width:.8;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke;stroke-dasharray:1;stroke-dashoffset:1}
+.opening.is-cracking .opening-crack {animation:draw-crack .24s ease-out var(--crack-delay) forwards}
+.opening.is-shattering .opening-shard {transform:translate3d(var(--fall-x),var(--fall-y),0) rotate(var(--fall-rotation));opacity:0}
+.opening.is-shattering .opening-cracks {opacity:0}
+.opening-content {position:absolute;inset:0;z-index:2;display:grid;place-items:center}
+.opening b {position:absolute;top:6%;left:5%;font:900 clamp(4rem,9vw,9rem)/1 system-ui;letter-spacing:-.08em;transition:opacity .18s ease}
+.opening.is-fading b {opacity:0}
+@keyframes draw-crack {to{stroke-dashoffset:0}}
 #embers {position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
 .section {position:relative;isolation:isolate;padding-block:5rem}
 .section::before {content:"";position:absolute;z-index:-1;inset:0 calc((100% - 100vw) / 2);background:radial-gradient(ellipse at 30% 60%,#66082158,transparent 67%);pointer-events:none}
